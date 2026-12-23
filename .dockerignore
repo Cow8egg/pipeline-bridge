@@ -1,0 +1,4 @@
+**
+!bridge
+!bridge/*.py
+bridge/__pycache__/

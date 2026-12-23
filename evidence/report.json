@@ -1,0 +1,66 @@
+{
+  "attempts": 4,
+  "logical_runs": 3,
+  "outcomes": {
+    "canceled": 1,
+    "failure": 1,
+    "success": 1
+  },
+  "records": [
+    {
+      "attempt": 1,
+      "conclusion": "failure",
+      "created": "2026-03-01T10:00:00.000000+00:00",
+      "project": 7,
+      "run_id": 42,
+      "source": "github@fixture",
+      "status": "completed",
+      "updated": "2026-03-01T10:01:00.000000+00:00"
+    },
+    {
+      "attempt": 2,
+      "conclusion": "success",
+      "created": "2026-03-01T10:00:00.000000+00:00",
+      "project": 7,
+      "run_id": 42,
+      "source": "github@fixture",
+      "status": "completed",
+      "updated": "2026-03-01T10:03:00.000000+00:00"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "canceled",
+      "created": "2026-03-01T11:00:00.000000+00:00",
+      "project": 7,
+      "run_id": 43,
+      "source": "github@fixture",
+      "status": "completed",
+      "updated": "2026-03-01T11:05:00.000000+00:00"
+    },
+    {
+      "attempt": 0,
+      "conclusion": "failure",
+      "created": "2026-03-01T09:00:00.000000+00:00",
+      "project": 7,
+      "run_id": 42,
+      "source": "gitlab@fixture",
+      "status": "completed",
+      "updated": "2026-03-01T09:10:00.000000+00:00"
+    }
+  ],
+  "sources": [
+    {
+      "coverage": "complete",
+      "page": 2,
+      "project": 7,
+      "source": "github@fixture"
+    },
+    {
+      "coverage": "complete",
+      "page": 1,
+      "project": 7,
+      "source": "gitlab@fixture"
+    }
+  ],
+  "success_fraction": "1/2"
+}

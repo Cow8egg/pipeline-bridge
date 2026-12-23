@@ -1,0 +1,6 @@
+Stopped after page 1 with 2 attempts.
+Replayed page 1. Truncated page 2 left records and checkpoint unchanged.
+Restarted and replayed both projects. No duplicate attempts.
+Report and records match an uninterrupted import.
+4 attempts | 3 logical runs | canceled=1 failure=1 success=1
+Decided success fraction 1/2

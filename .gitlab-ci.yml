@@ -1,0 +1,28 @@
+# Disposable Linux amd64 VM executor with Docker and the documented toolchain.
+variables:
+  GIT_DEPTH: "0"
+  GIT_STRATEGY: clone
+
+verify:
+  tags: [isolated-linux-amd64]
+  timeout: 35m
+  script:
+    - |
+      set -euo pipefail
+      scratch=$(mktemp -d)
+      finish() {
+        result=$?
+        trap - EXIT
+        bash ci/guard.sh || result=1
+        rm -rf -- "$scratch"
+        exit "$result"
+      }
+      trap finish EXIT
+      bash ci/guard.sh
+      bash ci/audit.sh
+      python3 -m venv "$scratch/venv"
+      source "$scratch/venv/bin/activate"
+      python3 -m pip install --require-hashes -r requirements-dev.txt
+      sh check.sh
+      docker build -t pipeline-bridge:demo .
+      docker run --rm --network none --read-only --tmpfs /tmp:mode=1777,size=32m pipeline-bridge:demo
